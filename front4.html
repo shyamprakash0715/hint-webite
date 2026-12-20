@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday Mam !</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Georgia, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 25px 12px;
+            background: #07152f;
+        }
+
+        /* Bright background image */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                url("bg.png") center/cover no-repeat;
+            filter: brightness(1.15);
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 15, 40, 0.15);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 30px;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 12px #001b45;
+        }
+
+        /* Folded letter */
+
+        .letter {
+            position: relative;
+            width: 290px;
+            height: 200px;
+            margin: auto;
+            cursor: pointer;
+            perspective: 1000px;
+            transition: 0.6s;
+        }
+
+        .paper {
+            position: absolute;
+            inset: 0;
+            background: #fdf8e9;
+            border-radius: 5px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .fold {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                #ffffff,
+                #e6e0d1
+            );
+            clip-path: polygon(0 0, 100% 0, 50% 65%);
+            transform-origin: top;
+            transition: transform 1s ease;
+            z-index: 3;
+            backface-visibility: hidden;
+        }
+
+        .closed-text {
+            position: absolute;
+            width: 100%;
+            top: 115px;
+            color: #142b52;
+            font-size: 22px;
+            font-weight: bold;
+            z-index: 4;
+        }
+
+        .open-hint {
+            color: #ffffff;
+            margin-top: 25px;
+            font-size: 16px;
+            text-shadow: 0 2px 8px black;
+        }
+
+        /* Open letter */
+
+        .letter.open {
+            width: 100%;
+            max-width: 580px;
+            height: 540px;
+            cursor: default;
+        }
+
+        .letter.open .fold {
+            transform: rotateX(180deg);
+            opacity: 0;
+        }
+
+        .letter.open .closed-text {
+            display: none;
+        }
+
+        .letter-content {
+            position: absolute;
+            inset: 0;
+            padding: 30px 25px;
+            background: linear-gradient(
+                145deg,
+                #fffdf5,
+                #f1ead8
+            );
+            border: 2px solid #d2b978;
+            border-radius: 5px;
+            color: #142b52;
+            text-align: left;
+            overflow-y: auto;
+            opacity: 0;
+            transform: scaleY(0.15);
+            transform-origin: top;
+            transition: all 0.8s ease;
+            pointer-events: none;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+        }
+
+        .letter.open .letter-content {
+            opacity: 1;
+            transform: scaleY(1);
+            pointer-events: auto;
+        }
+
+        .letter-content h2 {
+            text-align: center;
+            color: #102b55;
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .letter-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            font-weight: bold;
+            color: #173d70;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 480px) {
+            .letter.open {
+                height: 620px;
+            }
+
+            .letter-content {
+                padding: 22px 17px;
+            }
+
+            .letter-content p {
+                font-size: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Happy Birthday! </h1>
+
+    <div class="letter" id="letter"
+         onclick="openLetter()">
+
+        <div class="paper"></div>
+
+        <div class="fold"></div>
+
+        <div class="closed-text">
+            A Letter For You 
+        </div>
+
+        <div class="letter-content">
+
+            <h2>Hi Eruma! </h2>
+
+            <p>
+                I wish you many more happy returns
+                of the day, RJ Shivani!
+            </p>
+
+            <p>
+                and again wish you a very happy born day!
+                I wish your sadness will disappear
+                and light and happiness will fill into
+                your life.
+            </p>
+
+            <p>
+                You are a girl with full of positive
+                energies who makes everyone happy
+                and keeps everyone very happy.
+            </p>
+
+            <p>
+                May your sadness burst like crackers
+                and fill your life with happiness and light.
+            </p>
+
+            <p>
+                Remember, you are 20 now!
+                I'm here to torture you and increase
+                your headache!
+            </p>
+
+            <p>
+                And once again, be happy, eat well,
+                be healthy.
+            </p>
+
+            <p>
+                For sure, your dream will come true.
+                My wishes will always be there for you.
+            </p>
+
+            <p class="signature">
+                With lots of wishes !
+            </p>
+            <h4>Shyam Eruma </h4>
+
+        </div>
+
+    </div>
+
+    <p class="open-hint" id="hint">
+        Click the letter to open your wishes !
+    </p>
+
+</div>
+
+<script>
+
+    function openLetter() {
+
+        let letter = document.getElementById("letter");
+
+        letter.classList.add("open");
+
+        document.getElementById("hint").style.display = "none";
+
+    }
+
+</script>
+
+</body>
+</html>

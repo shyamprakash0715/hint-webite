@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NOTHING HERE!</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fce4ec;
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        table {
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        td {
+            padding: 12px;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid pink;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 30px;
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #message {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Welcome!</h2>
+
+    <form onsubmit="return checkDetails()">
+
+        <table>
+
+            <tr>
+                <td>Enter The Birthday Girl's Name Correctly:</td>
+                <td>
+                    <input type="text" id="name"
+                    placeholder="Enter her name" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Enter her Date of Birth Correctly :</td>
+                <td>
+                    <input type="date" id="dob" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Submit</button>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <p id="message"></p>
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+    <script>
+
+        function checkDetails() {
+
+            let correctName = "SHIVANI";
+            let correctDOB = "2006-12-20";
+
+            let enteredName =
+            document.getElementById("name").value.trim();
+
+            let enteredDOB =
+            document.getElementById("dob").value;
+
+            if (
+                enteredName.toLowerCase() === correctName.toLowerCase()
+                && enteredDOB === correctDOB
+            ) {
+
+                window.location.href="front2.html";
+
+            } else {
+
+                document.getElementById("message").innerHTML =
+                "Incorrect Name or Date of Birth! Try Again.";
+
+            }
+
+            return false;
+        }
+
+    </script>
+
+</body>
+</html>

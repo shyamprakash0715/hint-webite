@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Again Nothing </title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #e8a9c0;
+        }
+
+        h1 {
+            color: #e91e63;
+        }
+
+        .photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid pink;
+        }
+
+        .question {
+            background: #fff5f8;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .option {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border: 1px solid pink;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #ffe0eb;
+        }
+
+        button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 13px 35px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #message {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Developer Photo -->
+    <img src="emo.jpeg" class="photo" alt="Developer Photo">
+
+    <h2>Hi Eruma !👋 Wow Nice You remember Your DOB haha !</h2>
+
+    <h3>Let's see how well I know your favourites! 😜</h3>
+
+    <p>Answer all the questions correctly !</p>
+
+    <form id="quizForm">
+
+        <!-- Question 1 -->
+        <div class="question">
+            <h3>1. Select your favourite colour?</h3>
+
+            <label class="option">
+                <input type="radio" name="q1" value="1">
+                Option 1 - Black & Navy Blue
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="2">
+                Option 2 - Yellow & White
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="3">
+                Option 3 - Green & Blue
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="4">
+                Option 4 - Dark Blue & Fluorescent Pink
+            </label>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <h3>2. What's your favourite food?</h3>
+
+            <label class="option">
+                <input type="radio" name="q2" value="veg">
+                Vegetarian
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2" value="nonveg">
+                Non-Vegetarian
+            </label>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <h3>3. What is your most frequently used word recently?</h3>
+
+            <label class="option">
+                <input type="radio" name="q3" value="shutup">
+                Shut up
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="eruma">
+                Eruma
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="addi">
+                Addi vanga pora
+            </label>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+            <h3>4. What's your most likely place to visit in India?</h3>
+
+            <label class="option">
+                <input type="radio" name="q4" value="hyderabad">
+                Hyderabad
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4" value="bengaluru">
+                Bengaluru
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4" value="jaipur">
+                Jaipur
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4" value="kashmir">
+                Kashmir
+            </label>
+        </div>
+
+        <button type="submit">Submit Answers </button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+    // Display girl's name from first webpage
+    let name = sessionStorage.getItem("name");
+
+    if (name) {
+        document.getElementById("name").innerText = name;
+    }
+
+    // Check all answers
+    document.getElementById("quizForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let q1 = document.querySelector('input[name="q1"]:checked');
+        let q2 = document.querySelector('input[name="q2"]:checked');
+        let q3 = document.querySelector('input[name="q3"]:checked');
+        let q4 = document.querySelector('input[name="q4"]:checked');
+
+        let message = document.getElementById("message");
+
+        if (!q1 || !q2 || !q3 || !q4) {
+            message.style.color = "red";
+            message.innerText = "Please answer all four questions!";
+            return;
+        }
+
+        if (
+            q1.value === "1" &&
+            q2.value === "nonveg" &&
+            q3.value === "shutup" &&
+            q4.value === "jaipur"
+        ) {
+
+            message.style.color = "green";
+            message.innerText = "All answers are correct! ❤️";
+
+            setTimeout(function() {
+                window.location.href = "front3.html";
+            }, 1000);
+
+        } else {
+
+            message.style.color = "red";
+            message.innerText = "Oops! Some answers are incorrect. Try again! 😜";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

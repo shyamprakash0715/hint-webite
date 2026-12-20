@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>What Here!</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background:
+                linear-gradient(rgba(0,0,0,0.65),
+                rgba(0,0,20,0.75)),
+                url("jaipur.png");
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px #4169e1;
+        }
+
+        p {
+            color: #b0c4de;
+            margin-bottom: 35px;
+        }
+
+        /* Envelope */
+
+        .envelope {
+            width: 260px;
+            height: 170px;
+            background: #142b52;
+            position: relative;
+            margin: auto;
+            cursor: pointer;
+            border: 2px solid #4169e1;
+            border-radius: 5px;
+            box-shadow: 0 0 25px #1e90ff;
+            transition: 0.4s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.08);
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 128px solid transparent;
+            border-right: 128px solid transparent;
+            border-top: 100px solid #4169e1;
+            transform-origin: top;
+            transition: 0.5s;
+            z-index: 2;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+        }
+
+        .letter {
+            position: absolute;
+            top: 45px;
+            left: 15px;
+            right: 15px;
+            color: #dbeafe;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* Password Box */
+
+        .password-box {
+            display: none;
+            background: rgba(5, 15, 40, 0.95);
+            border: 2px solid #4169e1;
+            border-radius: 15px;
+            padding: 25px;
+            width: 300px;
+            margin: 30px auto;
+            box-shadow: 0 0 20px #1e90ff;
+        }
+
+        .password-box h2 {
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 7px;
+            border: 1px solid #4169e1;
+            background: #0b1730;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4169e1;
+        }
+
+        #error {
+            color: #ff6b8a;
+            margin-top: 12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Hello Eruma! , haha you Have Passed The Questions Wow!</h1>
+
+
+        <!-- Envelope -->
+
+        <div class="envelope" id="envelope"
+             onclick="openEnvelope()">
+
+            <div class="flap"></div>
+
+            <div class="letter">
+                Open Me
+            </div>
+
+        </div>
+
+        <!-- Password Box -->
+
+        <div class="password-box" id="passwordBox">
+
+            <h2>Secret Password 🔐</h2>
+
+            <p>Enter the secret password to continue.</p>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password"
+            >
+
+            <button onclick="checkPassword()">
+                Unlock !
+            </button>
+
+            <p id="error"></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function openEnvelope() {
+
+            document.getElementById("envelope")
+            .classList.add("open");
+
+            document.getElementById("passwordBox")
+            .style.display = "block";
+
+        }
+
+        function checkPassword() {
+
+            let password =
+            document.getElementById("password").value;
+
+            let correctPassword = "shivani";
+
+            if (password === correctPassword) {
+
+                window.location.href = "front4.html";
+
+            } else {
+
+                document.getElementById("error")
+                .innerText = "Wrong password! Try again ";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
